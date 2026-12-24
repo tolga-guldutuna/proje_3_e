@@ -83,44 +83,7 @@ public class Game {
     }
     public static void scramble(){
 
-        int[] num=new int[16];
-        Random random=new Random();
-
-        for(int i=0;i<16;i++)
-            num[i]=i;
-        for(int i=15;i>0;i--){
-            int rnd=random.nextInt(i);
-            int t=num[rnd];
-            num[rnd]=num[i];
-            num[i]=t;
-        }
-
-        int sum=0;
-        for(int i=0;i<16;i++){
-            if(num[i]==0){
-                sum+=i/4+(i+1)%4;
-                continue;
-            }
-            for(int j=0;j<16-i;j++)
-                if(num[j+i]<num[i])
-                    sum++;
-
-        }
-
-        if(sum%2==1){
-            int r1=random.nextInt(16);
-            if(num[r1]==0)
-                if(++r1>15)
-                    r1=0;
-            int r2=random.nextInt(16);
-            while(r1==r2 || num[r2]==0)
-                if(++r1>15)
-                    r2=0;
-            int t;
-            t=num[r1];
-            num[r1]=num[r2];
-            num[r2]=t;
-        }
+        int[] num=Shuffle.tiles(new Random());
 
         for(int i=0;i<16;i++)
             Config.map[i/4][i%4]=num[i];
